@@ -23,6 +23,7 @@ export type PriceOption = {
   label?: string
   amount: number
   condition?: string
+  basis: 'fixed' | 'from' | 'confirm'
 }
 
 export type Service = {
@@ -42,43 +43,51 @@ export type BusinessHour = {
   closed?: boolean
 }
 
+export type SalonCategory = { id: CategoryId; label: string; icon: ServiceIconName; description: string; photoBrief: string }
+
 export const business = {
   name: 'Eon Salon',
+  identity: 'Unisex & Beauty',
   shortName: 'EON',
-  locationLabel: 'Studio address awaiting owner confirmation',
-  address: '',
+  locationLabel: 'Eon Salon, Opposite Indira National School, Shani Mandir Rd, Tathawade, Pimpri-Chinchwad, Maharashtra 411033, India',
+  address: 'Eon Salon, Opposite Indira National School, Shani Mandir Rd, Tathawade, Pimpri-Chinchwad, Maharashtra 411033, India',
   addressAsPrintedOnRateCard: 'Eon Salon, Near Indra National School, Devkar Hostel, Shani Mandir Road, Bhumkar Chowk, Tathwade, Pune - 411033',
-  phone: '9763556066', // Existing config value; it conflicts with the two numbers printed on the supplied rate card.
+  phone: '+918299190223',
+  phoneDisplay: '08299190223',
   rateCardPhoneNumbers: ['8299190223', '8467063143'],
-  phoneConfirmed: false,
-  whatsappNumber: '9763556066', // Keep outbound WhatsApp disabled until the owner confirms the verified business number.
+  phoneConfirmed: true, // Supplied in the latest owner brief.
+  whatsappNumber: '918299190223', // wa.me requires country code + national number, without + or the domestic trunk prefix.
+  whatsappConfirmed: true,
   email: '',
-  instagramUrl: '',
-  hours: [] as BusinessHour[],
-  hoursConfirmed: false,
+  instagramUrl: 'https://www.instagram.com/eon_salon/',
+  mapsUrl: 'https://www.google.com/maps/place/Eon+salon+unisex+%26+beauty/@18.607662,73.7478299,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2bb00381b91b1:0xfb59411d29b3d25e!8m2!3d18.607662!4d73.7478299!16s%2Fg%2F11yqf_k_qm',
+  mapsEmbedUrl: 'https://maps.google.com/maps?q=18.607662%2C73.7478299&z=15&output=embed',
+  timezone: 'Asia/Kolkata',
+  hours: Array.from({ length: 7 }, (_, day) => ({ day, open: '09:00', close: '22:00' })) as BusinessHour[],
+  hoursConfirmed: true,
   currencyCode: '', // No currency symbol is printed on the supplied rate card.
   enquiryNote: 'This is an appointment enquiry, not a confirmed reservation. The salon will follow up to confirm details.',
   reviewMode: true,
-  reviewNote: 'Rates are transcribed from the supplied rate card. Currency, selected printed terms, contact details and operating hours need owner confirmation.',
+  reviewNote: 'Rates are transcribed from the supplied rate card. Currency and selected printed terms need owner confirmation. Address wording differs between the latest brief and the supplied rate card.',
 }
 
-export const categories: { id: CategoryId; label: string; icon: ServiceIconName; description: string }[] = [
-  { id: 'face-threading', label: 'Face Threading', icon: 'brow', description: 'Threading services by area, as listed on the salon rate card.' },
-  { id: 'face-waxing', label: 'Face Waxing', icon: 'wax', description: 'Facial waxing options and area-wise prices from the rate card.' },
-  { id: 'chocolate-waxing', label: 'Chocolate Waxing', icon: 'wax', description: 'Area-wise chocolate waxing prices from the rate card.' },
-  { id: 'rica-waxing', label: 'Rica Waxing', icon: 'wax', description: 'Area-wise Rica waxing prices from the rate card.' },
-  { id: 'polishing', label: 'Polishing', icon: 'hand', description: 'Hand, leg, back and body polishing options.' },
-  { id: 'massage', label: 'Massage', icon: 'massage', description: 'Massage options by area, as listed on the rate card.' },
-  { id: 'manicure', label: 'Manicure', icon: 'hand', description: 'Three manicure variants are listed on the rate card.' },
-  { id: 'pedicure', label: 'Pedicure', icon: 'hand', description: 'Three pedicure variants are listed on the rate card.' },
-  { id: 'bleach-dtan', label: 'Bleach / D-Tan', icon: 'brow', description: 'Bleach and D-Tan options by area.' },
-  { id: 'cleanup', label: 'Cleanup', icon: 'brow', description: 'Cleanup options and prices as printed on the rate card.' },
-  { id: 'facial', label: 'Facial & Advance Facial', icon: 'brow', description: 'Facial variants and prices as printed on the rate card.' },
-  { id: 'hydra-facial', label: 'Hydra Facial', icon: 'brow', description: 'Hydra Facial options include the skin notes printed on the rate card.' },
-  { id: 'hair-services', label: 'Hair Services', icon: 'hair', description: 'Haircut, styling, wash and treatment prices from the rate card.' },
-  { id: 'hair-color', label: 'Hair Color', icon: 'color', description: 'Hair color services and the printed length/measurement notes.' },
-  { id: 'makeup', label: 'Makeup', icon: 'makeup', description: 'Makeup and saree-draping services from the rate card.' },
-  { id: 'mans-services', label: "Man's Services", icon: 'mens', description: "Men's services, using the category wording printed on the rate card." },
+export const categories: SalonCategory[] = [
+  { id: 'face-threading', label: 'Face Threading', icon: 'brow', description: 'Threading services by area, as listed on the salon rate card.', photoBrief: 'Close, clear threading treatment at the brow or upper lip.' },
+  { id: 'face-waxing', label: 'Face Waxing', icon: 'wax', description: 'Facial waxing options and area-wise prices from the rate card.', photoBrief: 'Facial waxing treatment, clean salon setting.' },
+  { id: 'chocolate-waxing', label: 'Chocolate Waxing', icon: 'wax', description: 'Area-wise chocolate waxing prices from the rate card.', photoBrief: 'Chocolate wax product and professional application.' },
+  { id: 'rica-waxing', label: 'Rica Waxing', icon: 'wax', description: 'Area-wise Rica waxing prices from the rate card.', photoBrief: 'Professional Rica waxing service.' },
+  { id: 'polishing', label: 'Polishing', icon: 'hand', description: 'Hand, leg, back and body polishing options.', photoBrief: 'Body polishing treatment with spa products.' },
+  { id: 'massage', label: 'Massage', icon: 'massage', description: 'Massage options by area, as listed on the rate card.', photoBrief: 'Relaxing salon massage treatment.' },
+  { id: 'manicure', label: 'Manicure', icon: 'hand', description: 'Three manicure variants are listed on the rate card.', photoBrief: 'Hands receiving a manicure.' },
+  { id: 'pedicure', label: 'Pedicure', icon: 'hand', description: 'Three pedicure variants are listed on the rate card.', photoBrief: 'Professional pedicure treatment.' },
+  { id: 'bleach-dtan', label: 'Bleach / D-Tan', icon: 'brow', description: 'Bleach and D-Tan options by area.', photoBrief: 'Face or skin D-Tan treatment.' },
+  { id: 'cleanup', label: 'Cleanup', icon: 'brow', description: 'Cleanup options and prices as printed on the rate card.', photoBrief: 'Gentle facial cleansing treatment.' },
+  { id: 'facial', label: 'Facial & Advance Facial', icon: 'brow', description: 'Facial variants and prices as printed on the rate card.', photoBrief: 'Facial treatment in a salon room.' },
+  { id: 'hydra-facial', label: 'Hydra Facial', icon: 'brow', description: 'Hydra Facial options include the skin notes printed on the rate card.', photoBrief: 'Hydra facial equipment and skin treatment.' },
+  { id: 'hair-services', label: 'Hair Services', icon: 'hair', description: 'Haircut, styling, wash and treatment prices from the rate card.', photoBrief: 'Stylist cutting or styling a client’s hair.' },
+  { id: 'hair-color', label: 'Hair Color', icon: 'color', description: 'Hair color services and the printed length/measurement notes.', photoBrief: 'Color application or finished salon hair color.' },
+  { id: 'makeup', label: 'Makeup', icon: 'makeup', description: 'Makeup and saree-draping services from the rate card.', photoBrief: 'Professional party or bridal makeup application.' },
+  { id: 'mans-services', label: "Man's Services", icon: 'mens', description: "Men's services, using the category wording printed on the rate card.", photoBrief: 'Men’s haircut or grooming service.' },
 ]
 
 const categoryDescription = Object.fromEntries(categories.map((category) => [category.id, category.description])) as Record<CategoryId, string>
@@ -87,7 +96,7 @@ const single = (id: string, category: CategoryId, name: string, amount: number, 
   category,
   name,
   description: categoryDescription[category],
-  pricing: [{ id: 'standard', amount, ...(condition ? { condition } : {}) }],
+  pricing: [{ id: 'standard', amount, basis: condition?.toLowerCase().includes('onwords') || condition?.toLowerCase().includes('depend on length') ? 'from' : condition?.toLowerCase().includes('printed nearby') || condition?.toLowerCase().includes('pre stric') || condition?.toLowerCase().includes('per locks') || condition?.toLowerCase().includes('locks free') ? 'confirm' : 'fixed', ...(condition ? { condition } : {}) }],
   icon: categories.find((entry) => entry.id === category)!.icon,
 })
 
@@ -141,12 +150,12 @@ export const services: Service[] = [
 
   {
     id: 'manicure', category: 'manicure', name: 'Manicure', description: categoryDescription.manicure, pricing: [
-      { id: 'basic', label: 'Basic', amount: 500 }, { id: 'marine', label: 'Marine', amount: 600 }, { id: 'crystal', label: 'Crystal', amount: 800 },
+      { id: 'basic', label: 'Basic', amount: 500, basis: 'fixed' }, { id: 'marine', label: 'Marine', amount: 600, basis: 'fixed' }, { id: 'crystal', label: 'Crystal', amount: 800, basis: 'fixed' },
     ], icon: 'hand'
   },
   {
     id: 'pedicure', category: 'pedicure', name: 'Pedicure', description: categoryDescription.pedicure, pricing: [
-      { id: 'basic', label: 'Basic', amount: 500 }, { id: 'marine', label: 'Marine', amount: 650 }, { id: 'crystal', label: 'Crystal', amount: 850 },
+      { id: 'basic', label: 'Basic', amount: 500, basis: 'fixed' }, { id: 'marine', label: 'Marine', amount: 650, basis: 'fixed' }, { id: 'crystal', label: 'Crystal', amount: 850, basis: 'fixed' },
     ], icon: 'hand'
   },
 

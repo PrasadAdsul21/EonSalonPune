@@ -1,46 +1,51 @@
 # Requirements and feedback log
 
-## Confirmed requirements
+## Supplied / confirmed for this iteration
 
-| Area | Requirement | Status |
+| Area | Detail | Implementation status |
 | --- | --- | --- |
-| Stack and hosting | React, TypeScript, Vite, GitHub Pages project site `/EonSalonPune/` | Existing configuration retained; hash routing remains Pages-compatible |
-| Catalogue | Services and pricing must share the source rate-card catalogue | Implemented in `src/data/business.ts`; 16 categories and every transcribed line/variant |
-| Enquiry | Name, mobile, service, preferred date/time, optional requirements; no false booking claims | Implemented; date floor is today; confirmed hours are checked only when configured |
-| WhatsApp | Include preferred date/time; send only to verified salon number | Message preview generated; outbound sending gated until owner confirms number |
-| Design | Supplied identity and classic black/ivory/white/subtle gold palette | Implemented visual direction; logo asset is assessed, owner approval pending |
-| Responsive | One application across mobile/tablet/desktop, accessible controls, no overflow | Responsive CSS implemented; viewport review checklist retained |
-| Deployment | Do not merge/publish without approval | Not published by this refinement |
+| Stack / Pages | Existing React, TypeScript, Vite and GitHub Pages project site | Existing `/EonSalonPune/` base and hash routing preserved |
+| Rate card | Supplied nine-page rate-card PDF | One typed shared catalogue: 16 categories, 110 lines/variants |
+| Business name | Eon Salon — Unisex & Beauty | Centralized in `src/data/business.ts` |
+| Address | Eon Salon, Opposite Indira National School, Shani Mandir Rd, Tathawade, Pimpri-Chinchwad, Maharashtra 411033, India | Latest brief used on site; wording differs from the earlier rate card and should be owner-checked |
+| Mobile | `08299190223` | Displayed as supplied; configured call number `+918299190223`, WhatsApp digits `918299190223` |
+| Operating time | Every day, 9:00 AM–10:00 PM, Asia/Kolkata | Configured and used for preferred-time validation |
+| Instagram / Maps | `eon_salon` and supplied Google Maps listing | Centralized and linked on homepage/contact/footer |
+| Enquiry | Basket-based, multi-service; review message before WhatsApp | Implemented; not a reservation or payment flow |
+| Logo | Two supplied PNG variants | Used directly in site; no text-only replacement |
 
-## Pending owner confirmations
+The phone format follows the supplied `0` trunk prefix plus a 10-digit national number. TRAI describes Indian mobile numbers as 10 digits excluding country code; the configured international digits are country code 91 plus the 10-digit number. This checks format only, not active service/WhatsApp ownership.
 
-| Fact | Evidence / issue | Current handling |
-| --- | --- | --- |
-| Verified WhatsApp number | Existing config contains 9763556066; rate card prints 8299190223 and 8467063143 | No number displayed or used; outbound send disabled |
-| Phone/contact details | Conflicting printed and existing numbers | Withheld from customer-facing pages |
-| Address | Rate card prints Eon Salon, Near Indra National School, Devkar Hostel, Shani Mandir Road, Bhumkar Chowk, Tathwade, Pune - 411033 | Retained as source evidence only; not publicly asserted as confirmed |
-| Operating hours | No confirmed schedule supplied | No hours displayed; preferred time is request-only |
-| Currency | No currency symbol on supplied rate card | Amounts displayed as transcribed, without symbol |
-| Printed terms | `onwords`, `Pre Stric`, `Shot To Mid`, `Per Locks`, package wording and spellings need clarification | Retained near relevant prices and flagged in review copy |
-| Logo / photos | Supplied PDF is logo artwork, not a font; no separate salon photo assets | Brand styling represented; owner photography still needed |
-| Service approval | All services and prices visually transcribed from supplied card | Owner should verify accuracy and approve public rate card |
+## Remaining confirmations
 
-## Owner feedback
+| Item | Current handling |
+| --- | --- |
+| Address text | Latest brief is displayed. Earlier card says “Near Indra National School, Devkar Hostel…”; confirm exact final wording/directions. |
+| Currency | The rate card has no currency symbol. Website keeps values unmarked and shows an estimate only for rates classified fixed. |
+| Ambiguous rate terms | `onwords`, `Pre Stric`, `Shot To Mid`, `Per Locks`, and “3 Locks & 1 Locks Free” remain source-faithful and require owner interpretation. |
+| Category photographs | 16 category images are now supplied in `src/data` and mapped to the service categories. Confirm owner approval/licensing and image-to-service pairing before publishing. |
+| Google Maps | A listing/directions link and Contact-page iframe preview are present. The production build is valid; live iframe rendering on GitHub Pages still needs browser confirmation. |
+| Google reviews | Public salon directories currently report 4.8/5, not 5.0; this has not been verified against the live Google listing. No five-star rating or review text is represented as confirmed. |
+| On-site Google review feed | A live review feed requires owner-authorized Google Business Profile API access and secure credentials/backend. The client-review site has no API authorization or backend. |
 
-| Date | Feedback / request | Impact analysis | Decision | Status |
-| --- | --- | --- | --- | --- |
-| 2026-12-29 | Approve rate-card and brand refinement; facts pending | Catalogue, service/pricing views, appointment form, public contact copy, and visual system | Implement supplied source data; keep disputed facts gated | Implemented locally; confirmation items remain pending |
+## Owner feedback / impact log
 
-## Change and release history
+| Date | Request | Impact | Decision / status |
+| --- | --- | --- | --- |
+| 2026-12-29 | Approve premium salon refinement, visiting-card homepage, supplied contact/social data, basket and WhatsApp enquiry flow | Business configuration, homepage, service/pricing catalogues, appointment flow, branding, responsive layout and docs | Approved and implemented locally; no deploy/merge |
+| 2026-12-29 | Match the logo’s calligraphic italic identity, use the supplied logo as favicon, keep the top navigation fixed, add polished click feedback, label the basket “Cart” and the appointment action “Book Your Appointment”; show Google review context clearly | Typography, favicon, sticky header, route and cart feedback, CTA labels, and review section | Implemented locally. Full live Google reviews/media remain blocked on owner-authorized API access and backend; no review content was fabricated. |
+| 2026-12-29 | Correct the requested display typeface from Calligraphic Script (Italic) to Black Chancery | Bundle and use the exact Black Chancery typeface for the header wordmark and homepage visiting-card display text | Implemented locally, then superseded by the next font preference; no deploy/merge |
+| 2026-12-29 | Try Monotype Corsiva Italic or a very similar look-alike | Use the installed Monotype Corsiva on devices that have it; use Felipa as a web-loaded fallback for devices without it | Implemented locally; Monotype Corsiva is not redistributed; no deploy/merge |
 
-| Date | Change | Status |
-| --- | --- | --- |
-| 2026-12-29 | Replaced illustrative catalogue with rate-card-derived categories, services, rates, variants, and conditions; added preferred date/time, service preselection, and WhatsApp message preview | Typecheck and production build run; not published |
+## Release history
+
+| Date | Version | Summary | Deployment |
+| --- | --- | --- | --- |
+| 2026-12-29 | 0.3.3 Monotype Corsiva preference | Monotype Corsiva Italic device font with Felipa chancery-style fallback; actual logo favicon, sticky navigation, tactile cart/route feedback, clearer appointment action and Google review access panel | `npm run typecheck` and `npm run build` passed; Monotype Corsiva verified available in local browser; no deployment |
 
 ## Future enhancements
 
-- Confirm the ambiguous rate-card terms and currency display.
-- Add owner-approved logo/image exports and salon photography.
-- Enable WhatsApp only after recipient number verification.
-- Add a backend only if the owner approves real booking, privacy, and operational requirements.
-- See `future-backend-roadmap.md` for staged backend options.
+- Add the 16 owner-approved/licensed service category photos from the asset inventory.
+- Resolve address wording and rate-card terminology/currency.
+- Consider backend booking only if the owner requires real reservation/availability management.
+- See `future-backend-roadmap.md` for later integration options.
