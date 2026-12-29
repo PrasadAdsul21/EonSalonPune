@@ -1,34 +1,35 @@
-# EonSalon owner review checklist
+# Eon Salon owner review checklist
 
-Use the deployed Pages URL on a phone and a desktop browser. This is a visual and interaction review, not a confirmed live booking service.
+Use the client-review URL after an approved deployment, or a locally running preview during development. This site handles appointment enquiries only; it does not reserve appointments.
 
-## Customer journey
+## Service and pricing review
 
-- [ ] Home page explains the EonSalon feel and has an obvious appointment-enquiry call to action.
-- [ ] Header navigation and mobile menu reach Services, Our space, Pricing, Visit us, and Enquiry.
-- [ ] Service category filters work; service cards expose matching preselected enquiry links.
-- [ ] Pricing is understandable and clearly marked as sample review content until approved.
-- [ ] Gallery images and captions represent the intended studio style; replace inspiration imagery with salon-owned/approved photography.
-- [ ] Contact page clearly identifies still-pending location and hours rather than inventing details.
-- [ ] Appointment form validates name, contact, and service; it states that enquiries are not reservations.
-- [ ] WhatsApp action remains disabled until the verified salon number is configured.
+- [ ] Confirm all 16 categories and the transcribed rate-card lines/variants.
+- [ ] Confirm printed spellings, unclear conditions (`onwords`, `Pre Stric`, `Shot To Mid`, `Per Locks`) and bridal package wording.
+- [ ] Confirm whether price values are INR and whether a currency symbol should be shown.
+- [ ] Check category filtering, variant display, and service/variant preselection from enquiry links.
 
-## Responsive review
+## Appointment enquiry
 
-- [ ] Check representative widths: 320, 375, 390, 768, 1024, 1280, 1440, and 1920 px.
-- [ ] Check portrait and landscape on a phone/tablet; mobile menu and bottom action remain usable.
-- [ ] Check text wrapping, service cards, pricing rows, gallery, form controls, and footer.
-- [ ] Confirm no horizontal scrolling, clipped content, overlap, or uncomfortably small touch targets.
+- [ ] Validate name and mobile number; confirm service is required.
+- [ ] Confirm a past date is unavailable and preferred date/time appear in the message preview.
+- [ ] Confirm preferred time is clearly a request, not availability or a reservation.
+- [ ] Confirm operating hours and verified WhatsApp number before enabling any outbound action.
 
-## Owner facts to confirm before public launch
+## Brand and responsive review
 
-- [ ] Business display name, logo, brand colors, and preferred tone.
-- [ ] Address, directions/map link, verified phone, email, social accounts, and opening hours.
-- [ ] Service names, categories, descriptions, durations, prices, add-ons, and any applicable terms.
-- [ ] Verified WhatsApp business number in international format.
-- [ ] Owner-approved salon photography and any client testimonials with permission.
-- [ ] Enquiry response expectations, privacy wording, and appointment confirmation process.
+- [ ] Approve the supplied logo identity and black/ivory/white/subtle gold direction.
+- [ ] Supply approved salon photography before representing a photo gallery.
+- [ ] Check 320, 375, 390, 768, 1024, 1280, 1440, and 1920 px widths.
+- [ ] Check text wrapping, filters, pricing rows, form controls, mobile action bar, and footer for clipping/overlap/horizontal scrolling.
+
+## Owner facts to confirm
+
+- [ ] Correct display name and approved logo export.
+- [ ] Verified WhatsApp and phone number(s), address, email, social links, and operating hours.
+- [ ] Rate-card accuracy, currency, service descriptions, and unclear printed terms.
+- [ ] Response expectations, privacy wording, and appointment confirmation process.
 
 ## Feedback capture
 
-For each requested change, capture: date, page/component, observed issue or desired outcome, priority, acceptance criteria, owner confirmation, implementation status, and release. Do not silently change confirmed content or remove working functionality.
+For each requested change, capture date, page/component, observed issue, priority, acceptance criteria, owner confirmation, implementation status, and release in `requirements-feedback-log.md`.

@@ -2,11 +2,11 @@
 
 A responsive React, TypeScript, Vite, and Tailwind CSS application for the EonSalon customer journey. The app uses hash routing and is configured for the GitHub Pages project site at `https://prasadadsul21.github.io/EonSalonPune/`.
 
-> **Review preview:** service names, sample prices, and imagery are illustrative until confirmed by the salon owner. Address, hours, phone, social links, testimonials, and the verified WhatsApp number are pending. The enquiry form will not send while the WhatsApp number is unset.
+> **Review preview:** services and amounts are transcribed from the supplied rate card; currency and several printed terms need owner confirmation. Address, hours, phone, social links, and the verified WhatsApp number are pending. WhatsApp sending stays disabled until the owner confirms the number.
 
 ## Local development
 
-Requirements: Node.js 22 LTS (npm is included).
+Requirements: Node.js 20.20.2 or another compatible Node.js 20+ release (npm is included).
 
 ```sh
 npm ci
@@ -38,12 +38,12 @@ The output is written to `dist/`. Vite’s base path is set to `/EonSalonPune/`;
 - **Old content:** check the latest Actions run and hard-refresh the browser after a successful deployment.
 - **Actions cannot deploy:** verify Pages is enabled and the workflow has `pages: write` and `id-token: write` permissions. Confirm environment deployment protection settings permit the `github-pages` environment.
 - **Links refresh incorrectly:** keep `HashRouter`; do not replace it with server-dependent browser routing on Pages.
-- **Enquiry action is unavailable:** add the salon’s verified WhatsApp business number to `src/data/business.ts` as 10–15 international digits without spaces or `+`. Never use an unverified personal number.
-- **Image doesn’t load:** the current review images use remote Unsplash URLs. Replace with owner-approved files under `public/` for a final release, and reference them from centralized data with the `/EonSalonPune/` base in mind (or root-relative Vite public URLs).
+- **Enquiry action is unavailable:** add the salon’s verified WhatsApp business number to `src/data/business.ts` as 8–15 international digits without spaces or `+`. Never use an unverified personal number.
+- **Rate values are unclear:** the source rate card has no currency symbol and includes terms with uncertain spelling/scope. Confirm them with the owner before applying edits or currency formatting.
 
 ## Updating salon content
 
-Edit `src/data/business.ts`. It centralizes business contact settings, hours, service categories and prices, gallery images, and testimonials. The current entries are review samples, not confirmed business information. Empty strings intentionally mean “not configured”; do not fill them with guesses. Service image and price changes flow to service cards, pricing, and appointment choices together.
+Edit `src/data/business.ts`. It centralizes business contact settings, hours, service categories and prices. The rate-card entries feed both Services and Pricing and flow to appointment choices. Empty contact/hour settings intentionally mean “not confirmed”; do not fill them with guesses.
 
 ## Client review and feedback
 
