@@ -6,3 +6,4 @@ export default defineConfig({
   base: '/EonSalonPune/',
   plugins: [react(), tailwindcss()],
 })
+
